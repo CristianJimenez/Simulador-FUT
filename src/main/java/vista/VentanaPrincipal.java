@@ -1,10 +1,5 @@
 package vista;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-
 /**
  *
  * @author crist
@@ -66,8 +61,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnNuevaCarreraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevaCarreraActionPerformed
-        javax.swing.JOptionPane.showMessageDialog(this, "La aplicación funciona");
-    
+        new PantallaInicio().setVisible(true);
     }//GEN-LAST:event_btnNuevaCarreraActionPerformed
     
    
