@@ -25,6 +25,9 @@ public class Jugador {
     private int goles;
     private int asistencias;
     private int partidosJugados;
+    
+    private Club club;
+    private int temporadasEnClub;
 
     private Jugador(Builder b) {
         this.nombre = b.nombre;
@@ -33,6 +36,9 @@ public class Jugador {
         this.posicion = b.posicion;
         this.edad = b.tipo.getEdadInicial();
         this.nivel = b.tipo.getNivelInicial();
+        
+        this.club = b.club;
+        
     }
 
     public String getNombre() { return nombre; }
@@ -46,21 +52,36 @@ public class Jugador {
     public int getAsistencias() { return asistencias; }
     public int getPartidosJugados() { return partidosJugados; }
 
+    public Club getClub() { return club; }
+    public int getTemporadasEnClub() { return temporadasEnClub; }
+    
+    
+    public void cambiarClub(Club nuevo) {
+        this.club = nuevo;
+        this.temporadasEnClub = 0;
+    }
+
+  
+    
     public static class Builder {
         private String nombre;
         private Integer dorsal;
         private TipoJugador tipo;
         private Posicion posicion;
+        
+        private Club club;
 
         public Builder nombre(String nombre) { this.nombre = nombre; return this; }
         public Builder dorsal(int dorsal) { this.dorsal = dorsal; return this; }
         public Builder tipo(TipoJugador tipo) { this.tipo = tipo; return this; }
         public Builder posicion(Posicion posicion) { this.posicion = posicion; return this; }
 
+        public Builder club(Club club) { this.club = club; return this; }
+        
         public Jugador build() throws DatosIncompletosException, DorsalInvalidoException {
             if (nombre == null || nombre.isBlank() || dorsal == null
-                    || tipo == null || posicion == null) {
-                throw new DatosIncompletosException("Faltan datos: nombre, dorsal, tipo y posición son obligatorios.");
+                    || tipo == null || posicion == null || club == null) {
+                throw new DatosIncompletosException("Faltan datos: nombre, dorsal, tipo, posición y club son obligatorios.");
             }
             if (dorsal < DORSAL_MIN || dorsal > DORSAL_MAX) {
                 throw new DorsalInvalidoException("El dorsal debe estar entre " + DORSAL_MIN + " y " + DORSAL_MAX + ".");
